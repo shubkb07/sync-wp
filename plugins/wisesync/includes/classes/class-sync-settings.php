@@ -815,8 +815,6 @@ class Sync_Settings {
 			return;
 		}
 
-	
-
 		if ( ! is_numeric( $position ) || $position < 0 ) {
 			return;
 		}
@@ -967,9 +965,14 @@ class Sync_Settings {
 		);
 
 		/**
+		 * Action to call before main functionality add, so all setting gets register.
+		 */
+		do_action( 'sync_add_settings_page' );
+
+		/**
 		 * Sync Settings Page Filter
 		 */
-		do_action( 'sync_settings_page', $this->menus );
+		apply_filters( 'sync_settings_page', $this->menus );
 
 		if ( in_array( wp_get_environment_type(), array( 'staging', 'development' ) ) ) {
 
@@ -1236,9 +1239,7 @@ class Sync_Settings {
 					'slug'    => $current_settings_page,
 				) 
 			);
-			error_log( 'Single Settings Page: ' . $current_settings_page );
-			error_log( 'Page Title: ' . $page_title );
-			error_log( 'Page Content: ' . $page_content );
+
 		} elseif ( $this->sync_menus[ $current_settings_page ] ) {
 			$single_settings_page = false;
 		} else {

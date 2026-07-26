@@ -42,7 +42,7 @@ add_action(
 				'callback'  => 'sync_register_settings_tools',
 			),
 			10,
-			'site'
+			'both'
 		);
 
 		// Example usage of sync_add_sync_menu with sub-menus.
@@ -200,7 +200,7 @@ function sync_register_settings_tools( $content, $page_details ) {
 				'style' => 'margin-bottom:1rem;',
 				'class' => 'gaping',
 			),
-	
+
 			// Flex container holding a row of inputs.
 			'flex'  => array(
 				'direction'    => 'row',
@@ -309,7 +309,7 @@ function sync_register_settings_tools( $content, $page_details ) {
 							),
 						),
 					),
-	
+
 					// Date, Time, and DateTime.
 					'input_date'     => array(
 						'name'        => 'date_example',
